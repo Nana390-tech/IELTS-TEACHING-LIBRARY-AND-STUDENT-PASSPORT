@@ -47,7 +47,7 @@ footer{text-align:center;padding:26px 16px 40px;color:var(--soft)}footer a{color
 <div><h2>My practice passport</h2><p style="margin-top:6px;max-width:56ch">Finish an activity, then press <b>I finished it</b> to get your stamp. Your stamps stay in this browser. To use another phone or computer, save your passport and load it there.</p><label for="nm">My name</label><input type="text" id="nm" maxlength="40" autocomplete="off"><div class="sv"><button class="btn" id="sP">Download as a picture</button><button class="btn o" id="sS">Save passport</button><button class="btn o" id="sL">Load passport</button><input type="file" id="fL" accept=".json" hidden></div></div></div>
 <div class="pages" id="pages"></div><div class="bg" id="bg"></div></div></section>
 <section class="wrap prt" id="prt"><h2>Print and study</h2><ul id="pl"></ul></section>
-<footer>Designed by: <b>Nazila Motahari</b><br><a href="https://forms.cloud.microsoft/r/XVcy5MAVHe" target="_blank" rel="noopener">Something is not working? Tell us</a></footer>
+<footer>Designed by: <b>Nazila Motahari</b><br><a href="https://forms.cloud.microsoft/r/XVcy5MAVHe" target="_blank" rel="noopener">Something is not working? Tell us</a><span style="display:block;font-size:13px;margin-top:6px;opacity:.85">Visits are counted anonymously, with no names and no cookies.</span></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -105,4 +105,17 @@ $('#fL').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 const web=/^http/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname),hl=H.filter(h=>web||h.alt);if(hl.length)$('#pl').innerHTML=hl.map(h=>`<li><a href="${web?h.file:h.alt}" target="_blank" rel="noopener">${esc(h.t)}<span>PDF, ${h.pg} pages</span></a></li>`).join('');else $('#prt').hidden=true;
 list();pass();
 }
+</script><script>
+(function(){if(location.hostname!=='nana390-tech.github.io'&&!window.GC_TEST)return;var P='student';
+var s=document.createElement('script');s.async=1;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://nmotahari-ielts.goatcounter.com/count';document.head.appendChild(s);
+var q=[],send=function(p,t){var e={path:P+'/'+p.replace(/^\/+/,'').slice(0,190),title:(t||'').slice(0,190),event:true};window.goatcounter&&goatcounter.count?goatcounter.count(e):q.push(e)};
+var w=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(w);q.splice(0).forEach(function(e){goatcounter.count(e)})}},800);setTimeout(function(){clearInterval(w)},20000);
+var nm=function(el){var b=el.closest('article,dialog,li,.cd,.rw');var h=b&&b.querySelector('h3,h2');return h?h.textContent.trim():''};
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]'),b=e.target.closest('button');
+ if(a){var h=a.getAttribute('href');if(/\.pdf$/i.test(h))send('handout/'+h.split('/').pop(),nm(a));else if(/^https?:/.test(h)&&h.indexOf(location.host)<0){var r=h.replace(/\/+$/,'').split('/').pop();if(/forms\./.test(h))r='report-form';send('open/'+r,nm(a)||a.textContent.trim())}else if(/student\.html|poster\.html/.test(h))send('go/'+h.replace('.html',''),'');return}
+ if(!b)return;var t=b.textContent.replace(/\s+/g,' ').trim();
+ if(b.dataset.d&&b.getAttribute('aria-pressed')==='false')send('stamp/'+(nm(b)||b.dataset.d),'');
+ else if(b.classList.contains('fv')&&b.getAttribute('aria-pressed')==='false')send('favourite/'+(b.getAttribute('aria-label')||'').replace('Favourite: ',''),'');
+ else if(/copy|QR|picture|save passport|pick one/i.test(t))send('action/'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-'),nm(b));
+},true)})();
 </script></body></html>

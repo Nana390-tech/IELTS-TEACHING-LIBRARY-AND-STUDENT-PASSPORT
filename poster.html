@@ -2318,4 +2318,17 @@ let b='';for(let i=0;i<27;i++){const h=86+(i*37%60),w=24,x=12+i*30.300;b+=`<rect
 $('#ss').innerHTML=['Vocabulary','Reading','Listening','Spelling','Writing','Speaking'].map((t,i)=>`<g transform="translate(${78+i*137} ${92+(i%2?10:-6)}) rotate(${[-9,6,-4,10,-7,5][i]})"><circle r="62" fill="#fff"/><circle r="55" fill="none" stroke="${['#7a35a8','#c2213f','#0a6c96','#b02a78','#1c7548','#b8420f'][i]}" stroke-width="3"/><circle r="49" fill="none" stroke="${['#7a35a8','#c2213f','#0a6c96','#b02a78','#1c7548','#b8420f'][i]}" stroke-width="1.500"/><text text-anchor="middle" y="6" font-size="17" font-weight="800" font-family="Baloo Bhaijaan 2,sans-serif" fill="${['#7a35a8','#c2213f','#0a6c96','#b02a78','#1c7548','#b8420f'][i]}">${t}</text></g>`).join('');
 const draw=()=>{let v=$('#ad').value.trim();try{v=new URL(v).href.replace(/(index|poster|student)\.html.*$/,'').replace(/[?#].*$/,'');if(!/\/$/.test(v))v+='/';if(!/^https?:/.test(v))throw 0;$('#qa').innerHTML=qr(v);$('#qb').innerHTML=qr(v+'student.html');$('#ua').textContent=v.replace(/^https?:\/\//,'');$('#ub').textContent=(v+'student.html').replace(/^https?:\/\//,'');$('#no').textContent='Scan each code with your phone before you print many copies.'}catch(e){['#qa','#qb'].forEach(i=>$(i).textContent='The QR code goes here');$('#ua').textContent=$('#ub').textContent='';$('#no').textContent='Open this page from your library website, or paste the address above, and the QR codes appear.'}};
 if(/^http/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname))$('#ad').value=location.href.replace(/[^/]*([?#].*)?$/,'');$('#ad').addEventListener('input',draw);draw();
+</script><script>
+(function(){if(location.hostname!=='nana390-tech.github.io'&&!window.GC_TEST)return;var P='poster';
+var s=document.createElement('script');s.async=1;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://nmotahari-ielts.goatcounter.com/count';document.head.appendChild(s);
+var q=[],send=function(p,t){var e={path:P+'/'+p.replace(/^\/+/,'').slice(0,190),title:(t||'').slice(0,190),event:true};window.goatcounter&&goatcounter.count?goatcounter.count(e):q.push(e)};
+var w=setInterval(function(){if(window.goatcounter&&goatcounter.count){clearInterval(w);q.splice(0).forEach(function(e){goatcounter.count(e)})}},800);setTimeout(function(){clearInterval(w)},20000);
+var nm=function(el){var b=el.closest('article,dialog,li,.cd,.rw');var h=b&&b.querySelector('h3,h2');return h?h.textContent.trim():''};
+document.addEventListener('click',function(e){var a=e.target.closest('a[href]'),b=e.target.closest('button');
+ if(a){var h=a.getAttribute('href');if(/\.pdf$/i.test(h))send('handout/'+h.split('/').pop(),nm(a));else if(/^https?:/.test(h)&&h.indexOf(location.host)<0){var r=h.replace(/\/+$/,'').split('/').pop();if(/forms\./.test(h))r='report-form';send('open/'+r,nm(a)||a.textContent.trim())}else if(/student\.html|poster\.html/.test(h))send('go/'+h.replace('.html',''),'');return}
+ if(!b)return;var t=b.textContent.replace(/\s+/g,' ').trim();
+ if(b.dataset.d&&b.getAttribute('aria-pressed')==='false')send('stamp/'+(nm(b)||b.dataset.d),'');
+ else if(b.classList.contains('fv')&&b.getAttribute('aria-pressed')==='false')send('favourite/'+(b.getAttribute('aria-label')||'').replace('Favourite: ',''),'');
+ else if(/copy|QR|picture|save passport|pick one/i.test(t))send('action/'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-'),nm(b));
+},true)})();
 </script></body></html>
